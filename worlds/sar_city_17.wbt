@@ -24,10 +24,13 @@ Viewpoint {
   follow "Mavic 2 PRO"
 }
 TexturedBackground {
+  luminosity 1.0
 }
 TexturedBackgroundLight {
+  luminosity 1.0
   castShadows FALSE
 }
+
 RectangleArena {
   floorSize 72 72
   floorTileSize 4 4
@@ -48,14 +51,9 @@ Mavic2Pro {
     "--mission"
     "sar_city_17.json"
     "--mode"
-    "no_vlm"
+    "full"
     "--seed"
     "17"
-    "--tag"
-    "p3_collect"
-    "--queue"
-    "evaluation/benchmark/queue.json"
-    "--collect"
   ]
   bodySlot [
     Pose {

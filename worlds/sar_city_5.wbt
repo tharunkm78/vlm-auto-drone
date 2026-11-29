@@ -54,10 +54,6 @@ Mavic2Pro {
     "full"
     "--seed"
     "5"
-    "--tag"
-    "p7c_safety_dev"
-    "--queue"
-    "evaluation/benchmark/queue.json"
   ]
   bodySlot [
     Pose {

@@ -200,25 +200,30 @@ Sampling along street corridors cuts RRT iterations by 24%. The gap to the oracl
 ## Getting started
 
 ### Requirements
-- Windows 10/11 or Linux, **NVIDIA GPU with ≥ 8 GB VRAM** (developed on an RTX 5060 Ti)
-- [Webots R2025a](https://cyberbotics.com/)
-- Python 3.10+, PyTorch with CUDA. RTX 50-series GPUs need CUDA 12.8+ wheels.
+- Windows 10/11 or Linux, **NVIDIA GPU with ≥ 8 GB VRAM** (developed on an RTX 5060 Ti), ~10 GB free disk for the model
+- [Webots R2025a](https://cyberbotics.com/) (R2023b+ also opens the worlds)
+- Python 3.10+ with a CUDA build of PyTorch (RTX 50-series GPUs need CUDA 12.8+ wheels)
 
 ```bash
-git clone https://github.com/<your-account>/<repo>.git
-cd <repo>
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+git clone https://github.com/tharunkm78/vlm-auto-drone.git
+cd vlm-auto-drone
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   # pick the CUDA build for your GPU
 pip install -r requirements.txt
-python -m pytest -q tests          # 61 unit tests, no simulator needed
+python -m pytest -q tests          # 61 unit tests, no simulator or GPU needed
 ```
 
-The model (`Qwen/Qwen2.5-VL-3B-Instruct`) downloads from Hugging Face on first run, about 7 GB.
+**Point Webots at this Python.** Webots runs the controller with its own Python setting: *Tools → Preferences → General → Python command* must be the interpreter where you installed the requirements (e.g. `C:\Users\<you>\AppData\Local\Programs\Python\Python311\python.exe`, or the `python` of your venv/conda env). Without this the controller cannot import `torch`/`transformers`.
+
+The model (`Qwen/Qwen2.5-VL-3B-Instruct`, open weights, no token needed) downloads from Hugging Face on the first run (~7 GB) — the drone waits on the ground until it is loaded on the GPU. If CUDA is unavailable the drone deliberately stays grounded and the Webots console says why.
 
 ### Run a mission
+Cities 1–20 ship ready to fly: open `worlds/sar_city_11.wbt` in Webots (*File → Open World*) and choose **Simulation → Real-time**. The drone takes off once the model is loaded, covers the city, inspects and responds to survivors, flags hazards, returns and lands; the action board in the 3D view shows each decision live. A scored report is written to `evaluation/logs/sar_report_*.md/.json` (logs folder is created automatically).
+
+To change the experiment, regenerate a world with options (the city layout depends only on the seed):
 ```bash
-python tools/generate_city_world.py --seed 11 --mode full --tag demo
+python tools/generate_city_world.py --seed 11 --mode full --tag my_run
 ```
-Open `worlds/sar_city_11.wbt` in Webots and choose **Simulation → Real-time**. The drone takes off once the model is loaded on the GPU. When it lands, a scored report is written to `evaluation/logs/`.
+Then reopen (or *File → Reload World*) `worlds/sar_city_11.wbt`.
 
 | Option | Example | Purpose |
 |---|---|---|
@@ -238,7 +243,7 @@ python tools/vlm_rrt.py --data . --out evaluation/results   # VLM-biased RRT vs 
 ```
 
 ### Datasets (only for the detector baseline and the sim-to-real checks)
-HERIDAL and SARD are free, public aerial search-and-rescue datasets. Download them into `datasets/`. `tools/make_yolo_aerial.py` builds the YOLO training set, and the `offline_eval` controller runs feature extraction and detector training on the GPU.
+HERIDAL and SARD are free, public aerial search-and-rescue datasets. Download them into `datasets/`. `tools/make_yolo_aerial.py` builds the YOLO training set, and the `offline_eval` controller runs feature extraction and detector training on the GPU. Before retraining, set the `path:` in `evaluation/offline/yolo_aerial_windows.yaml` to where you built the dataset. The trained weights used in the results are included (`evaluation/offline/yolo_ft/aerial/weights/best.pt`), so retraining is optional.
 
 ---
 

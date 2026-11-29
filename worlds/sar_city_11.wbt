@@ -19,8 +19,8 @@ WorldInfo {
   }
 }
 Viewpoint {
-  orientation 0 1 0 1.32
-  position -38.5 -28.5 40
+  orientation -0.3 0.25 0.92 1.9
+  position -34.5 -38.5 14
   follow "Mavic 2 PRO"
 }
 TexturedBackground {
@@ -54,10 +54,6 @@ Mavic2Pro {
     "full"
     "--seed"
     "11"
-    "--tag"
-    "demo_full"
-    "--record"
-    "full_run/sar_city_11_full_run.mp4"
   ]
   bodySlot [
     Pose {
