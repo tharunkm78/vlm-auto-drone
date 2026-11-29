@@ -304,13 +304,17 @@ DECISIONS.md                  design decisions with evidence, and known weakness
 
 ## Team
 
-| Member | Focus |
-|---|---|
-| Shaik Asad Ashraf | VLM inference, quantization, prompt design |
-| Tilakraj Manickam Kumar | Simulator setup, camera stream, flight control |
-| Mollapally Tharun Kumar | Path planning: RRT and VLM-biased RRT |
-| Prabhas Teja Penugonda | Evaluation, demo, documentation |
+| Member | Role | Contributions |
+|---|---|---|
+| **[Tharun Kumar Molapally](https://github.com/tharunkm78)** | **Project Lead** | System architecture, dual-stream autopilot, VLM integration and probability-readout prompting, mission and safety logic, VLM-biased RRT, city generator and the full evaluation framework |
+| Shaik Asad Ashraf | VLM & Prompting | Supported model inference and 4-bit quantization setup; contributed to prompt design and output-format testing |
+| Tilakraj Manickam Kumar | Simulation | Supported the Webots setup, drone and camera configuration, and simulator testing |
+| Prabhas Teja Penugonda | Evaluation & Demo | Supported running and reviewing evaluation runs, the demo recording, and project documentation |
 
-**Acknowledgements:** Webots (Cyberbotics), Qwen2.5-VL (Alibaba Qwen team), Ultralytics YOLOv8, and the HERIDAL and SARD datasets.
+## Acknowledgements
 
-Academic project for DATA 623, UMBC, Fall 2026.
+Webots (Cyberbotics), Qwen2.5-VL (Alibaba Qwen team), Ultralytics YOLOv8, and the HERIDAL and SARD aerial search-and-rescue datasets.
+
+---
+
+Academic project for DATA 623 (Hands-On Generative AI), University of Maryland, Baltimore County, Fall 2026.
