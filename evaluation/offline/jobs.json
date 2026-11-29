@@ -1,0 +1,80 @@
+{
+  "jobs": [],
+  "done": [
+    {
+      "name": "features_all",
+      "type": "features",
+      "fwd": true,
+      "status": "ok",
+      "result": "8139 frames",
+      "seconds": 3310.9
+    },
+    {
+      "name": "words_vs_probs_4bit",
+      "type": "words_vs_probs",
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\words_vs_probs_4bit.csv",
+      "seconds": 106.4
+    },
+    {
+      "name": "heridal_test_tiles",
+      "type": "heridal_tiles",
+      "split": "test",
+      "tile": 448,
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\heridal_test_tiles.csv",
+      "seconds": 192.8
+    },
+    {
+      "name": "sard_gray_tiles",
+      "type": "sard_tiles",
+      "dir": "datasets/SARD",
+      "split": "test",
+      "max_images": 198,
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\sard_gray_tiles.csv",
+      "seconds": 105.4
+    },
+    {
+      "name": "quant_8bit",
+      "type": "quant",
+      "bits": 8,
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\quant_8bit.csv",
+      "seconds": 302.0
+    },
+    {
+      "name": "tile_features_real",
+      "type": "tile_features",
+      "status": "ok",
+      "result": "heridal 674, sard 760",
+      "seconds": 323.8
+    },
+    {
+      "name": "train_yolo_aerial",
+      "type": "train_yolo",
+      "epochs": 30,
+      "imgsz": 640,
+      "batch": 16,
+      "run": "aerial",
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\yolo_ft\\aerial\\weights\\best.pt",
+      "seconds": 3127.8
+    },
+    {
+      "name": "tiles_det_coco_bgrfix",
+      "type": "tile_detector",
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\tiles_det_coco_bgrfix.csv",
+      "seconds": 19.2
+    },
+    {
+      "name": "tiles_det_finetuned",
+      "type": "tile_detector",
+      "weights": "evaluation/offline/yolo_ft/aerial/weights/best.pt",
+      "status": "ok",
+      "result": "C:\\Users\\tk896\\OneDrive\\Desktop\\Gen_AI\\Project\\evaluation\\offline\\tiles_det_finetuned.csv",
+      "seconds": 21.7
+    }
+  ]
+}

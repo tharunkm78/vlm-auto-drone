@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large / regenerable data (kept locally, not on GitHub)
+dataset/
+datasets/
+evaluation/logs/
+controllers/drone_vlm_controller/evaluation/
+evaluation/offline/yolo_ft/aerial/weights/last.pt
+*.pt
+!evaluation/offline/yolo_ft/aerial/weights/best.pt
+
+# Raw recordings (the 12x demo video is kept)
+full_run/*_full_run.mp4
+full_run/*_small.mp4
+
+# Local working folders
+_backups/
+_to_delete/
+_staged_patches/

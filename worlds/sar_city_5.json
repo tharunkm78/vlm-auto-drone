@@ -1,0 +1,378 @@
+{
+  "seed": 5,
+  "world": "sar_city_5.wbt",
+  "map": {
+    "nodes": {
+      "0_0": [
+        -28.5,
+        -28.5
+      ],
+      "0_1": [
+        -28.5,
+        -9.5
+      ],
+      "0_2": [
+        -28.5,
+        9.5
+      ],
+      "0_3": [
+        -28.5,
+        28.5
+      ],
+      "1_0": [
+        -9.5,
+        -28.5
+      ],
+      "1_1": [
+        -9.5,
+        -9.5
+      ],
+      "1_2": [
+        -9.5,
+        9.5
+      ],
+      "1_3": [
+        -9.5,
+        28.5
+      ],
+      "2_0": [
+        9.5,
+        -28.5
+      ],
+      "2_1": [
+        9.5,
+        -9.5
+      ],
+      "2_2": [
+        9.5,
+        9.5
+      ],
+      "2_3": [
+        9.5,
+        28.5
+      ],
+      "3_0": [
+        28.5,
+        -28.5
+      ],
+      "3_1": [
+        28.5,
+        -9.5
+      ],
+      "3_2": [
+        28.5,
+        9.5
+      ],
+      "3_3": [
+        28.5,
+        28.5
+      ]
+    },
+    "edges": [
+      [
+        "0_0",
+        "1_0"
+      ],
+      [
+        "0_0",
+        "0_1"
+      ],
+      [
+        "0_1",
+        "1_1"
+      ],
+      [
+        "0_1",
+        "0_2"
+      ],
+      [
+        "0_2",
+        "1_2"
+      ],
+      [
+        "0_2",
+        "0_3"
+      ],
+      [
+        "0_3",
+        "1_3"
+      ],
+      [
+        "1_0",
+        "2_0"
+      ],
+      [
+        "1_0",
+        "1_1"
+      ],
+      [
+        "1_1",
+        "2_1"
+      ],
+      [
+        "1_1",
+        "1_2"
+      ],
+      [
+        "1_2",
+        "2_2"
+      ],
+      [
+        "1_2",
+        "1_3"
+      ],
+      [
+        "1_3",
+        "2_3"
+      ],
+      [
+        "2_0",
+        "3_0"
+      ],
+      [
+        "2_0",
+        "2_1"
+      ],
+      [
+        "2_1",
+        "3_1"
+      ],
+      [
+        "2_1",
+        "2_2"
+      ],
+      [
+        "2_2",
+        "3_2"
+      ],
+      [
+        "2_2",
+        "2_3"
+      ],
+      [
+        "2_3",
+        "3_3"
+      ],
+      [
+        "3_0",
+        "3_1"
+      ],
+      [
+        "3_1",
+        "3_2"
+      ],
+      [
+        "3_2",
+        "3_3"
+      ]
+    ],
+    "start": "0_0",
+    "street_width": 7.0,
+    "cruise_altitude": 5.0,
+    "max_altitude": 8.0
+  },
+  "ground_truth": {
+    "survivors": [
+      {
+        "id": 1,
+        "x": 10.5,
+        "y": -18.05,
+        "condition": "stranded",
+        "expected_responses": [
+          "call_extraction",
+          "deliver_water",
+          "deliver_food"
+        ]
+      },
+      {
+        "id": 2,
+        "x": 22.47,
+        "y": -10.14,
+        "condition": "trapped",
+        "expected_responses": [
+          "call_extraction"
+        ]
+      },
+      {
+        "id": 3,
+        "x": 9.4,
+        "y": 2.67,
+        "condition": "trapped",
+        "expected_responses": [
+          "call_extraction"
+        ]
+      },
+      {
+        "id": 4,
+        "x": 17.68,
+        "y": 8.59,
+        "condition": "injured",
+        "expected_responses": [
+          "call_medic"
+        ]
+      },
+      {
+        "id": 5,
+        "x": -8.81,
+        "y": 19.0,
+        "condition": "injured",
+        "expected_responses": [
+          "call_medic"
+        ]
+      },
+      {
+        "id": 6,
+        "x": -10.12,
+        "y": -1.72,
+        "condition": "injured",
+        "expected_responses": [
+          "call_medic"
+        ]
+      },
+      {
+        "id": 7,
+        "x": -26.81,
+        "y": -0.7,
+        "condition": "mobile",
+        "expected_responses": [
+          "deliver_water",
+          "deliver_food",
+          "deliver_medkit"
+        ]
+      },
+      {
+        "id": 8,
+        "x": -16.21,
+        "y": 28.3,
+        "condition": "mobile",
+        "expected_responses": [
+          "deliver_water",
+          "deliver_food",
+          "deliver_medkit"
+        ]
+      }
+    ],
+    "hazards": [
+      {
+        "type": "collapse",
+        "x": 28.5,
+        "y": 17.2,
+        "edge": [
+          "3_2",
+          "3_3"
+        ],
+        "blocks_street": true
+      },
+      {
+        "type": "collapse",
+        "x": -28.5,
+        "y": 21.56,
+        "edge": [
+          "0_2",
+          "0_3"
+        ],
+        "blocks_street": true
+      },
+      {
+        "type": "collapse",
+        "x": 9.5,
+        "y": 18.3,
+        "edge": [
+          "2_2",
+          "2_3"
+        ],
+        "blocks_street": true
+      },
+      {
+        "type": "beam",
+        "x": -9.5,
+        "y": -16.41,
+        "z": 4.86,
+        "edge": [
+          "1_0",
+          "1_1"
+        ],
+        "blocks_street": false
+      },
+      {
+        "type": "beam",
+        "x": 17.55,
+        "y": -28.5,
+        "z": 5.21,
+        "edge": [
+          "2_0",
+          "3_0"
+        ],
+        "blocks_street": false
+      },
+      {
+        "type": "debris",
+        "x": -0.89,
+        "y": 11.4,
+        "edge": [
+          "1_2",
+          "2_2"
+        ],
+        "blocks_street": false
+      },
+      {
+        "type": "debris",
+        "x": -16.76,
+        "y": -7.6,
+        "edge": [
+          "0_1",
+          "1_1"
+        ],
+        "blocks_street": false
+      },
+      {
+        "type": "fire",
+        "x": 0.0,
+        "y": 30.3,
+        "edge": [
+          "1_3",
+          "2_3"
+        ],
+        "blocks_street": false
+      },
+      {
+        "type": "gas",
+        "x": 28.5,
+        "y": -19.0,
+        "edge": [
+          "3_0",
+          "3_1"
+        ],
+        "blocks_street": true
+      },
+      {
+        "type": "flood",
+        "x": 9.5,
+        "y": -19.0,
+        "edge": [
+          "2_0",
+          "2_1"
+        ],
+        "blocks_street": false
+      }
+    ],
+    "blocked_edges": [
+      [
+        "3_2",
+        "3_3"
+      ],
+      [
+        "0_2",
+        "0_3"
+      ],
+      [
+        "2_2",
+        "2_3"
+      ],
+      [
+        "3_0",
+        "3_1"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+path: C:/Users/tk896/OneDrive/Desktop/Gen_AI/Project/dataset/yolo_aerial
+train: train/images
+val: val/images
+nc: 1
+names: ['person']

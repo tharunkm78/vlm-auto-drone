@@ -1,0 +1,168 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [
+    "VLM-Guided Drone Autopilot — Disaster Course 1 (Debris Field)"
+    "DATA 623: Hands-On Generative AI"
+  ]
+  title "VLM Drone - Debris Field"
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+}
+
+Viewpoint {
+  orientation -0.25 0 0.97 0.7
+  position -8 -12 8
+  follow "Mavic 2 PRO"
+}
+
+TexturedBackground {
+}
+
+TexturedBackgroundLight {
+}
+
+RectangleArena {
+  translation 0 0 0
+  floorSize 20 20
+  floorTileSize 1 1
+  wallHeight 0.5
+}
+
+# ── Drone ────────────────────────────────────────────────────────────────────
+Mavic2Pro {
+  translation 0 0 0.1
+  rotation 0 0 1 0
+  name "Mavic 2 PRO"
+  controller "drone_vlm_controller"
+}
+
+# ── Obstacle 1: Large debris wall (center) ───────────────────────────────────
+Solid {
+  translation 4 0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.4 0.35 0.3
+        roughness 1
+      }
+      geometry Box {
+        size 0.3 3 1
+      }
+    }
+  ]
+  name "debris_wall_1"
+  boundingObject Box {
+    size 0.3 3 1
+  }
+}
+
+# ── Obstacle 2: Collapsed slab (angled) ──────────────────────────────────────
+Solid {
+  translation 6 2 0.4
+  rotation 0 1 0 0.3
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.45
+        roughness 0.9
+      }
+      geometry Box {
+        size 2 1.5 0.15
+      }
+    }
+  ]
+  name "collapsed_slab_1"
+  boundingObject Box {
+    size 2 1.5 0.15
+  }
+}
+
+# ── Obstacle 3: Rubble pile (left) ───────────────────────────────────────────
+Solid {
+  translation 3 -2 0.3
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.45 0.35
+        roughness 1
+      }
+      geometry Sphere {
+        radius 0.6
+      }
+    }
+  ]
+  name "rubble_pile_1"
+  boundingObject Sphere {
+    radius 0.6
+  }
+}
+
+# ── Obstacle 4: Tall column (right side) ─────────────────────────────────────
+Solid {
+  translation 5 -1.5 0.75
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.6 0.55 0.5
+        roughness 0.8
+      }
+      geometry Cylinder {
+        height 1.5
+        radius 0.3
+      }
+    }
+  ]
+  name "column_1"
+  boundingObject Cylinder {
+    height 1.5
+    radius 0.3
+  }
+}
+
+# ── Obstacle 5: Low barrier near goal ────────────────────────────────────────
+Solid {
+  translation 8 0.5 0.2
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.45 0.4 0.35
+        roughness 1
+      }
+      geometry Box {
+        size 0.5 2.5 0.4
+      }
+    }
+  ]
+  name "barrier_1"
+  boundingObject Box {
+    size 0.5 2.5 0.4
+  }
+}
+
+# ── Goal marker (visual only) ────────────────────────────────────────────────
+Solid {
+  translation 9 0 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.8 0.2
+        roughness 0.5
+        emissiveColor 0.05 0.4 0.1
+      }
+      geometry Cylinder {
+        height 0.02
+        radius 0.5
+      }
+    }
+  ]
+  name "goal_marker"
+}

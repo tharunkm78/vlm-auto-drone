@@ -1,0 +1,7 @@
+file,world,version,mode,tag,latency_s,recall,action_acc,action_overall,false_alarms,hazard_rate,blocked_rate,wrong_blocks,coverage,crashed,mission_min,fps,vlm_latency
+sar_report_sar_city_6_20261106_193336.json,sar_city_6,MARK26-p2.1,full,phase2_latency,1.0,0.75,0.6666666666666666,0.5,0,0.8,1.0,0,1.0,0.0,23.28166666666667,14.8,0.17
+sar_report_sar_city_6_20261106_195853.json,sar_city_6,MARK26-p2.1,full,phase2_latency,2.0,0.75,0.6666666666666666,0.5,0,0.6,1.0,0,1.0,0.0,23.55666666666667,14.9,0.19
+sar_report_sar_city_6_20261106_202640.json,sar_city_6,MARK26-p2.1,full,phase2_latency,4.0,0.875,0.7142857142857143,0.625,0,0.7,1.0,1,1.0,0.0,25.933333333333334,14.8,0.22
+sar_report_sar_city_7_20261106_204821.json,sar_city_7,MARK26-p2.1,full,phase2_latency,1.0,0.5,0.5,0.25,1,0.6,1.0,1,0.8947368421052632,0.0,20.11,14.8,0.17
+sar_report_sar_city_7_20261106_211631.json,sar_city_7,MARK26-p2.1,full,phase2_latency,2.0,0.75,0.8333333333333334,0.625,0,0.6,1.0,0,1.0,0.0,26.253333333333334,14.8,0.17
+sar_report_sar_city_7_20261106_214506.json,sar_city_7,MARK26-p2.1,full,phase2_latency,4.0,0.5,0.75,0.375,0,0.6,1.0,1,1.0,0.0,26.69333333333333,14.8,0.2

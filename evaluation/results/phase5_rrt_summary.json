@@ -1,0 +1,52 @@
+{
+  "plain": {
+    "pairs": 500,
+    "success": 0.542,
+    "safe_success": 0.512,
+    "paths_exposed": 0.0,
+    "mean_exposure_m": 0.0,
+    "paths_colliding": 0.055350553505535055,
+    "median_length_m": 57.1600441751606,
+    "median_iters": 535.0
+  },
+  "plain+corr": {
+    "pairs": 500,
+    "success": 0.542,
+    "safe_success": 0.52,
+    "paths_exposed": 0.0,
+    "mean_exposure_m": 0.0,
+    "paths_colliding": 0.04059040590405904,
+    "median_length_m": 57.456235607093284,
+    "median_iters": 365.0
+  },
+  "vlm": {
+    "pairs": 500,
+    "success": 0.648,
+    "safe_success": 0.624,
+    "paths_exposed": 0.0,
+    "mean_exposure_m": 0.0,
+    "paths_colliding": 0.037037037037037035,
+    "median_length_m": 64.87981348151337,
+    "median_iters": 650.0
+  },
+  "vlm+corr": {
+    "pairs": 500,
+    "success": 0.64,
+    "safe_success": 0.62,
+    "paths_exposed": 0.0,
+    "mean_exposure_m": 0.0,
+    "paths_colliding": 0.03125,
+    "median_length_m": 64.97982957766902,
+    "median_iters": 423.0
+  },
+  "oracle": {
+    "pairs": 500,
+    "success": 0.998,
+    "safe_success": 0.998,
+    "paths_exposed": 0.0,
+    "mean_exposure_m": 0.0,
+    "paths_colliding": 0.0,
+    "median_length_m": 57.45004530216269,
+    "median_iters": 398.0
+  }
+}

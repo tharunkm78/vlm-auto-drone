@@ -1,0 +1,98 @@
+# Model configuration for VLM-Guided Drone Autopilot  (MARK2 — GPU-only, async)
+
+vlm:
+  # GPU ONLY. No CPU path and no fallback model: if CUDA is missing the drone
+  # stays on the ground and the Webots console says why.
+  model: "Qwen/Qwen2.5-VL-3B-Instruct"
+
+  quantization:
+    bits: 4               # 4-bit NF4 via bitsandbytes (~2.5 GB VRAM)
+    quant_type: "nf4"     # compute dtype is chosen automatically (bf16 on RTX 50xx)
+
+  inference:
+    max_new_tokens: 112   # was 512; compact one-line JSON is ~40-70 tokens
+    image_size: 336       # square side in px; was 448 (144 vs 256 vision tokens)
+
+  person_question: "q1"       # calibrated P(yes) question (see evaluation/calibration/results.csv)
+  confidence_threshold: 0.4   # below this, the CV stream steers
+  max_retries: 1              # one retry with a simplified prompt on bad JSON
+
+drone:
+  simulator: "webots"
+  model: "Mavic2Pro"
+
+  camera:
+    # The camera renders only every N ms. MARK1 rendered it every 8 ms
+    # physics step (125 renders/s), which was a large part of the lag.
+    sample_period_ms: 64      # ~15.6 camera frames per second
+
+  control:
+    cruise_altitude: 2.0      # meters
+    takeoff_altitude: 1.5
+    forward_pitch: -1.0       # pitch disturbance for "forward" (Webots sample uses -2.0)
+    strafe_roll: 0.6          # roll disturbance for left/right sidesteps
+    max_yaw_rate: 1.3         # yaw disturbance clamp
+    kp_yaw: 1.5
+
+streams:
+  # Fast stream — OpenCV on the main process, runs on every camera frame
+  context:
+    enabled: true
+    method: "opencv"
+    min_obstacle_area: 500
+    blocked_threshold: 0.15
+
+  # Slow stream — VLM in a separate GPU process, never blocks the sim
+  semantic:
+    enabled: true
+    call_interval: 0.5        # min seconds between VLM requests (keeps GPU free for rendering)
+    call_on_obstacle: true    # request immediately when CV flags an obstacle (if idle)
+    decision_hold_s: 1.5      # how long a VLM decision stays valid
+    startup_timeout_s: 600    # first run downloads the model (~7 GB)
+
+missions:
+  default_mode: "navigate"    # navigate | search_rescue | command
+  goal_xy: [9.0, 0.0]         # green goal marker in disaster_course_1
+  home_xy: [0.0, 0.0]
+  goal_radius: 0.7
+  command_inbox: "commands.txt"   # append a line here to send a command
+
+assist:
+  hover_seconds: 5.0          # extraction / medic requests hover and beacon this long
+  drop_altitude: 0.6          # payload delivery descends to this height
+  drop_hold_seconds: 2.0
+  orbit_seconds: 10.0         # full 360 deg scan
+
+reward:
+  collision_penalty: -10.0
+  progress_reward: 1.0
+  people_found_reward: 50.0
+  mission_complete_reward: 100.0
+  command_success_reward: 20.0
+
+sar:
+  # Search-and-rescue mode (worlds/sar_city_*.wbt pass --mission <file>.json)
+  forward_pitch: -1.4         # cruise speed in open streets
+  camera_tilt: 0.22           # forward gimbal tilted down (rad)
+  down_camera_period_ms: 128
+  arrive_radius: 1.8          # m, intersection reached
+  stop_distance: 3.2          # m, depth distance that counts as "blocked"
+  blocked_timeout_s: 7.0      # stuck this long in front of an obstacle -> street blocked
+  min_altitude: 2.2
+  inspect_altitude: 4.0       # descend here to inspect (camera covers about 2.7 m to each side)
+  survivor_confidence: 0.5
+  scan_threshold: 0.12        # P(person) on a cruise-height down frame -> worth locating
+  confirm_threshold: 0.30     # P(person) at inspect height -> confirmed survivor
+  inspect_safe_moves: true    # MARK30: inspection moves face travel direction, stop at depth < guard
+  inspect_guard_m: 1.2        # stop an inspection move when front depth is closer than this
+  scans_per_nav_call: 4
+  hazard_confidence: 0.55
+  auto_respond: true          # execute the flagged action (beacon / drop) automatically
+  mission_time_limit_s: 1800  # sim seconds, then return home
+  hazard_thresholds:          # per-hazard P thresholds, calibrated on sar_city_3 ground truth
+    fire: 0.22                # forward camera, 2 frames in a row, then boxed + projected to ground
+    gas: 0.25
+    flood: 0.6                # down camera "is the ground covered with water?" (provisional)
+
+display:
+  action_board: true        # MARK34: on-screen action board in the Webots 3D view (display only)

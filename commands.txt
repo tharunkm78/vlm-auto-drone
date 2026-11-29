@@ -1,0 +1,32 @@
+# Append one command per line while the simulation runs, e.g.
+# call for extraction | call a medic | deliver food | mark this location
+call for extraction
+request a medic
+deliver food
+mark this location
+status report
+orbit
+return to base
+status report
+call for extraction
+call a medic
+deliver food
+mark this location
+orbit
+return to base
+status report
+call for extraction
+call a medic
+deliver food
+mark this location
+orbit
+status report
+call for extraction
+call a medic
+deliver food
+mark this location
+orbit
+call for extraction
+call a medic
+assess the damage
+return to base

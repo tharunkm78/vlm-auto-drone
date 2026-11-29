@@ -1,0 +1,15 @@
+#VRML_SIM R2023b utf8
+
+WorldInfo {
+  info [ "Offline GPU job runner - no physics, see controllers/offline_eval" ]
+  title "Offline evaluation"
+  basicTimeStep 32
+}
+Viewpoint {
+  position 0 0 10
+}
+Robot {
+  name "offline_eval"
+  controller "offline_eval"
+  supervisor TRUE
+}

@@ -1,0 +1,111 @@
+timestamp,sim_time_s,event,x,y,z,detail
+1795721772.6792157,27.35,airborne,-28.42,-28.57,4.85,
+1795721799.6769261,52.8,intersection,-11.29,-28.56,4.99,1_0 streets 1/24
+1795721827.3932102,79.02,intersection,7.7,-28.56,4.99,2_0 streets 2/24
+1795721840.592046,91.48,flag,17.18,-28.57,0.0,"{""id"": 1, ""type"": ""hazard"", ""x"": 17.18, ""y"": -28.57, ""z"": 0.0, ""condition"": ""beam"", ""action"": ""mark_location - overhead obstruction"", ""detail"": ""passed under; collapse 0.80, gas 0.12, beam 0.07, fire 0.01"", ""confidence"": 0.0655, ""sim_time_s"": 91.5}"
+1795721841.7966132,92.63,flag,34.29,-28.46,0.0,"{""id"": 2, ""type"": ""hazard"", ""x"": 34.29, ""y"": -28.46, ""z"": 0.0, ""condition"": ""beam"", ""action"": ""mark_location - overhead obstruction"", ""detail"": ""passed under; collapse 0.61, gas 0.33, beam 0.04, fire 0.02"", ""confidence"": 0.044, ""sim_time_s"": 92.6}"
+1795721861.7221909,111.47,intersection,26.71,-28.56,2.61,3_0 streets 3/24
+1795721870.489944,119.76,flag,29.29,-14.99,0.0,"{""id"": 3, ""type"": ""hazard"", ""x"": 29.29, ""y"": -14.99, ""z"": 0.0, ""condition"": ""gas"", ""action"": ""avoid_area + notify hazmat"", ""detail"": ""seen 12 m ahead (2 sightings agree), P=0.49"", ""confidence"": 0.493, ""sim_time_s"": 119.8}"
+1795721882.8186026,131.42,inspect_start,28.55,-17.16,4.93,"person boxed at (28.6, -16.2): scan P(person)=0.27"
+1795721905.1231008,152.51,flag,28.62,-16.2,2.6,"{""id"": 4, ""type"": ""survivor"", ""x"": 28.62, ""y"": -16.2, ""z"": 2.6, ""condition"": ""injured"", ""action"": ""call_medic"", ""detail"": ""side view (bias-corrected): injured 0.61, trapped 0.24, stranded 0.08, mobile 0.06 [P(person)=0.62]"", ""confidence"": 0.611, ""sim_time_s"": 152.5}"
+1795721905.1254668,152.51,call_medic,28.6,-19.02,2.6,auto-response for flagged survivor
+1795721919.8806658,166.45,intersection,28.57,-11.3,5.0,3_1 streets 4/24
+1795721938.7578814,184.22,lane_change,28.7,-5.57,5.0,"blocked ahead, trying left lane"
+1795721947.6599097,192.65,lane_change,28.67,-5.52,5.0,"blocked ahead, trying right lane"
+1795721951.6732702,196.46,stuck,28.9,-5.68,5.0,no progress toward 3_2 (attempt 1)
+1795721956.540896,201.07,flag,28.71,-6.27,0,"{""id"": 5, ""type"": ""blocked_street"", ""x"": 28.71, ""y"": -6.27, ""z"": 5.0, ""condition"": """", ""action"": ""reroute - street impassable"", ""detail"": ""3_1<->3_2: depth: obstacle 3.0 m ahead in both lanes"", ""confidence"": null, ""sim_time_s"": 0.0}"
+1795721956.7772355,201.27,flag,28.66,-2.93,0.0,"{""id"": 6, ""type"": ""hazard"", ""x"": 28.66, ""y"": -2.93, ""z"": 0.0, ""condition"": ""gas"", ""action"": ""avoid_area + notify hazmat"", ""detail"": ""blocking the street: gas_score 1.17, gas 0.71, collapse 0.26, approach_gas 0.15, beam 0.02, fire 0.01"", ""confidence"": 0.7107, ""sim_time_s"": 201.3}"
+1795721978.2657907,221.61,scan_rejected,22.19,-9.21,4.99,only oversized boxes: scan P(person)=0.13
+1795721983.2994308,226.35,scan_rejected,18.75,-9.34,4.99,only oversized boxes: scan P(person)=0.16
+1795721986.281458,229.18,inspect_start,16.7,-9.38,4.99,"person boxed at (16.5, -11.6): scan P(person)=0.50"
+1795722012.3375914,253.9,flag,16.49,-11.63,2.6,"{""id"": 7, ""type"": ""survivor"", ""x"": 16.49, ""y"": -11.63, ""z"": 2.6, ""condition"": ""trapped"", ""action"": ""call_extraction"", ""detail"": ""side view (bias-corrected): trapped 0.45, mobile 0.27, injured 0.17, stranded 0.10 [P(person)=0.38]"", ""confidence"": 0.45, ""sim_time_s"": 253.9}"
+1795722012.3393042,253.9,call_extraction,19.31,-11.54,2.6,auto-response for flagged survivor
+1795722027.8508277,268.68,intersection,11.3,-9.59,5.0,2_1 streets 5/23
+1795722051.857102,291.42,lane_change,1.98,-9.3,5.0,"blocked ahead, trying left lane"
+1795722059.5465438,298.7,stuck,2.0,-9.35,5.0,no progress toward 1_1 (attempt 1)
+1795722062.5467958,301.53,lane_change,2.3,-9.09,5.0,"blocked ahead, trying right lane"
+1795722063.1572318,302.14,scan_rejected,2.44,-9.01,5.0,no person boxed: scan P(person)=0.13
+1795722074.1325743,312.48,flag,2.29,-8.45,0,"{""id"": 8, ""type"": ""blocked_street"", ""x"": 2.29, ""y"": -8.45, ""z"": 5.0, ""condition"": """", ""action"": ""reroute - street impassable"", ""detail"": ""2_1<->1_1: depth: obstacle 2.6 m ahead in both lanes"", ""confidence"": null, ""sim_time_s"": 0.0}"
+1795722074.3313406,312.66,flag,-0.64,-8.71,0.0,"{""id"": 9, ""type"": ""hazard"", ""x"": -0.64, ""y"": -8.71, ""z"": 0.0, ""condition"": ""collapse"", ""action"": ""street impassable - reroute ground teams"", ""detail"": ""blocking the street: gas_score 0.88, gas 0.48, collapse 0.42, approach_gas 0.14, beam 0.06, fire 0.04"", ""confidence"": 0.4212, ""sim_time_s"": 312.7}"
+1795722103.2363946,339.94,flag,9.31,-16.8,0.0,"{""id"": 10, ""type"": ""hazard"", ""x"": 9.31, ""y"": -16.8, ""z"": 0.0, ""condition"": ""beam"", ""action"": ""mark_location - overhead obstruction"", ""detail"": ""passed under; collapse 0.72, gas 0.18, beam 0.08, fire 0.02"", ""confidence"": 0.0757, ""sim_time_s"": 339.9}"
+1795722104.420197,341.06,flag,9.59,-33.89,0.0,"{""id"": 11, ""type"": ""hazard"", ""x"": 9.59, ""y"": -33.89, ""z"": 0.0, ""condition"": ""beam"", ""action"": ""mark_location - overhead obstruction"", ""detail"": ""passed under; collapse 0.69, gas 0.25, beam 0.04, fire 0.02"", ""confidence"": 0.0388, ""sim_time_s"": 341.1}"
+1795722124.7571468,360.27,intersection,9.44,-26.7,2.76,2_0 streets 6/22
+1795722154.3017359,388.18,intersection,-7.7,-28.44,4.94,1_0 streets 6/22
+1795722171.4107122,404.38,flag,-9.31,-19.93,0.0,"{""id"": 12, ""type"": ""hazard"", ""x"": -9.31, ""y"": -19.93, ""z"": 0.0, ""condition"": ""debris"", ""action"": ""mark_location"", ""detail"": ""passed on the left; collapse 0.71, gas 0.20, beam 0.05, fire 0.03"", ""confidence"": 0.0516, ""sim_time_s"": 404.4}"
+1795722186.6666036,418.78,lane_change,-9.62,-21.72,2.21,"blocked ahead, trying left lane"
+1795722205.6620812,436.8,intersection,-9.74,-11.28,5.54,1_1 streets 7/22
+1795722223.331112,453.53,scan_rejected,-9.41,0.78,4.95,only oversized boxes: scan P(person)=0.13
+1795722233.5132973,463.08,intersection,-9.44,7.71,4.95,1_2 streets 8/22
+1795722261.3405755,489.3,intersection,-9.44,26.7,4.95,1_3 streets 9/22
+1795722291.3522966,517.54,intersection,-26.7,28.56,4.95,0_3 streets 10/22
+1795722309.1637504,534.39,inspect_start,-28.52,19.55,4.95,"person boxed at (-30.3, 18.5): scan P(person)=0.25"
+1795722333.4087796,557.31,flag,-30.29,18.55,2.6,"{""id"": 13, ""type"": ""survivor"", ""x"": -30.29, ""y"": 18.55, ""z"": 2.6, ""condition"": ""mobile"", ""action"": ""deliver_water"", ""detail"": ""side view (bias-corrected): mobile 0.69, stranded 0.16, injured 0.09, trapped 0.06 [P(person)=0.25]"", ""confidence"": 0.689, ""sim_time_s"": 557.3}"
+1795722333.4108005,557.31,deliver_water,-30.35,21.37,2.6,auto-response for flagged survivor
+1795722343.4115458,566.8,payload_delivered,-30.34,18.58,2.45,item=water
+1795722361.9576592,584.38,intersection,-28.63,11.29,5.0,0_2 streets 11/22
+1795722372.512506,594.35,inspect_start,-28.58,4.07,4.99,"person boxed at (-29.6, 3.3): scan P(person)=0.13"
+1795722393.3520243,614.05,flag,-29.58,3.3,2.6,"{""id"": 14, ""type"": ""survivor"", ""x"": -29.58, ""y"": 3.3, ""z"": 2.6, ""condition"": ""injured"", ""action"": ""call_medic"", ""detail"": ""side view (bias-corrected): injured 0.79, trapped 0.15, stranded 0.03, mobile 0.02 [P(person)=0.53]"", ""confidence"": 0.793, ""sim_time_s"": 614.0}"
+1795722393.353789,614.05,call_medic,-29.65,6.12,2.6,auto-response for flagged survivor
+1795722417.155547,636.47,intersection,-28.57,-7.7,4.99,0_1 streets 12/22
+1795722444.828737,662.69,intersection,-28.56,-26.7,4.99,0_0 streets 13/22
+1795722474.81897,691.06,intersection,-28.44,-11.3,4.99,0_1 streets 13/22
+1795722497.2639556,712.29,inspect_start,-16.23,-9.61,4.99,"person boxed at (-15.2, -11.7): scan P(person)=0.18"
+1795722518.0954642,731.97,inspect_stop,-17.77,-11.77,2.61,"side_move: obstacle 1.2 m ahead, 0.5 m short of target"
+1795722523.0952284,736.66,flag,-15.25,-11.72,2.6,"{""id"": 15, ""type"": ""survivor"", ""x"": -15.25, ""y"": -11.72, ""z"": 2.6, ""condition"": ""mobile"", ""action"": ""deliver_water"", ""detail"": ""side view (bias-corrected): mobile 0.83, injured 0.06, stranded 0.06, trapped 0.05 [P(person)=0.12]"", ""confidence"": 0.828, ""sim_time_s"": 736.7}"
+1795722523.0971794,736.66,deliver_water,-17.82,-11.78,2.6,auto-response for flagged survivor
+1795722532.5274663,745.59,payload_delivered,-15.27,-11.77,2.45,item=water
+1795722546.7179797,759.02,intersection,-11.26,-9.88,4.89,1_1 streets 14/22
+1795722576.4025629,787.05,intersection,-9.44,7.71,4.99,1_2 streets 14/22
+1795722596.2697163,805.78,flag,-20.19,9.53,0.0,"{""id"": 16, ""type"": ""hazard"", ""x"": -20.19, ""y"": 9.53, ""z"": 0.0, ""condition"": ""debris"", ""action"": ""mark_location"", ""detail"": ""passed on the right; collapse 0.57, gas 0.31, beam 0.08, fire 0.04"", ""confidence"": 0.0776, ""sim_time_s"": 805.8}"
+1795722617.926225,826.24,intersection,-26.72,9.76,4.99,0_2 streets 15/22
+1795722631.6102812,839.19,inspect_start,-25.17,9.98,5.0,"person boxed at (-23.2, 9.0): scan P(person)=0.13"
+1795722635.0121846,842.43,inspect_stop,-24.33,9.69,4.97,"descend: obstacle 1.2 m ahead, 1.3 m short of target"
+1795722639.4667032,846.66,inspect_clear,-24.1,9.48,4.08,"low look at (-24.0, 9.5): P(person)=0.05, best quadrant 0.06"
+1795722647.0952697,853.83,flag,-5.5,8.59,0.0,"{""id"": 17, ""type"": ""hazard"", ""x"": -5.5, ""y"": 8.59, ""z"": 0.0, ""condition"": ""beam"", ""action"": ""mark_location - overhead obstruction"", ""detail"": ""passed under; collapse 0.80, gas 0.12, beam 0.06, fire 0.02"", ""confidence"": 0.0578, ""sim_time_s"": 853.8}"
+1795722665.0122237,870.74,intersection,-11.29,9.47,2.18,1_2 streets 15/22
+1795722684.3605573,888.99,lane_change,-5.15,9.3,4.95,"blocked ahead, trying left lane"
+1795722687.9395297,892.36,scan_rejected,-5.32,9.39,4.96,only oversized boxes: scan P(person)=0.15
+1795722693.315624,897.41,lane_change,-5.09,9.33,4.96,"blocked ahead, trying right lane"
+1795722696.855094,900.75,stuck,-5.26,9.12,4.96,no progress toward 2_2 (attempt 1)
+1795722702.2615786,905.84,flag,-5.87,9.3,0,"{""id"": 18, ""type"": ""blocked_street"", ""x"": -5.87, ""y"": 9.3, ""z"": 4.96, ""condition"": """", ""action"": ""reroute - street impassable"", ""detail"": ""1_2<->2_2: depth: obstacle 3.1 m ahead in both lanes"", ""confidence"": null, ""sim_time_s"": 0.0}"
+1795722702.4428794,906.0,flag,-2.49,9.33,0.0,"{""id"": 19, ""type"": ""hazard"", ""x"": -2.49, ""y"": 9.33, ""z"": 0.0, ""condition"": ""collapse"", ""action"": ""street impassable - reroute ground teams"", ""detail"": ""blocking the street: gas_score 0.97, collapse 0.44, gas 0.44, approach_gas 0.17, beam 0.06, fire 0.05"", ""confidence"": 0.4435, ""sim_time_s"": 906.0}"
+1795722719.5088167,922.12,scan_rejected,-8.88,12.17,4.94,only oversized boxes: scan P(person)=0.18
+1795722740.8512785,942.3,intersection,-9.44,26.7,4.95,1_3 streets 15/21
+1795722757.3738668,957.9,scan_rejected,-1.29,28.32,4.95,only oversized boxes: scan P(person)=0.20
+1795722760.374459,960.71,inspect_start,0.74,28.36,4.95,"person boxed at (1.1, 26.7): scan P(person)=0.91"
+1795722784.610778,983.61,flag,1.14,26.68,2.6,"{""id"": 20, ""type"": ""survivor"", ""x"": 1.14, ""y"": 26.68, ""z"": 2.6, ""condition"": ""trapped"", ""action"": ""call_extraction"", ""detail"": ""side view (bias-corrected): trapped 0.65, injured 0.15, mobile 0.11, stranded 0.09 [P(person)=0.56]"", ""confidence"": 0.646, ""sim_time_s"": 983.6}"
+1795722784.6126387,983.61,call_extraction,-1.68,26.58,2.6,auto-response for flagged survivor
+1795722789.6029992,988.34,stuck,0.0,26.61,4.65,no progress toward 2_3 (attempt 1)
+1795722806.4838743,1004.28,intersection,7.7,28.54,4.99,2_3 streets 16/21
+1795722818.0039196,1015.12,flag,15.95,28.44,0.0,"{""id"": 21, ""type"": ""hazard"", ""x"": 15.95, ""y"": 28.44, ""z"": 0.0, ""condition"": ""debris"", ""action"": ""mark_location"", ""detail"": ""passed on the left; collapse 0.55, gas 0.37, beam 0.04, fire 0.03"", ""confidence"": 0.0448, ""sim_time_s"": 1015.1}"
+1795722846.3377166,1041.82,intersection,26.7,28.49,4.99,3_3 streets 17/21
+1795722865.9333618,1060.34,inspect_start,28.36,18.17,4.99,"person boxed at (30.7, 21.5): scan P(person)=0.16"
+1795722883.4724314,1076.86,inspect_second_look,30.7,21.36,4.12,"low look failed (P(person)=0.02, best quadrant 0.07); re-acquiring from the scan position (28.3, 19.5)"
+1795722901.046583,1093.46,inspect_reacquired,28.35,19.36,5.0,"person re-boxed at (30.7, 21.3), 0.2 m from the first estimate"
+1795722914.9212503,1106.62,inspect_clear,30.61,21.21,4.12,"low look at (30.7, 21.3): P(person)=0.02, best quadrant 0.07"
+1795722917.7178867,1109.27,stuck,30.75,21.2,5.11,no progress toward 3_2 (attempt 1)
+1795722938.3353462,1128.75,intersection,28.58,11.3,4.99,3_2 streets 18/21
+1795722960.2201526,1149.43,inspect_start,21.04,9.69,5.0,"person boxed at (19.1, 9.1): scan P(person)=0.13"
+1795722965.317827,1154.24,inspect_stop,19.54,9.28,4.55,"descend: obstacle 1.2 m ahead, 0.5 m short of target"
+1795722967.40153,1156.22,inspect_clear,19.3,9.22,4.08,"low look at (19.4, 9.2): P(person)=0.02, best quadrant 0.09"
+1795722969.3991199,1158.11,lane_change,19.22,9.24,4.65,"blocked ahead, trying left lane"
+1795722978.3142304,1166.55,lane_change,19.64,9.15,4.99,"blocked ahead, trying right lane"
+1795722987.2071044,1174.99,flag,19.61,9.47,0,"{""id"": 22, ""type"": ""blocked_street"", ""x"": 19.61, ""y"": 9.47, ""z"": 5.0, ""condition"": """", ""action"": ""reroute - street impassable"", ""detail"": ""3_2<->2_2: depth: obstacle 1.2 m ahead in both lanes"", ""confidence"": null, ""sim_time_s"": 0.0}"
+1795722987.5158408,1175.27,flag,18.07,9.48,0.0,"{""id"": 23, ""type"": ""hazard"", ""x"": 18.07, ""y"": 9.48, ""z"": 0.0, ""condition"": ""collapse"", ""action"": ""street impassable - reroute ground teams"", ""detail"": ""blocking the street: gas_score 0.88, gas 0.48, collapse 0.42, approach_gas 0.14, beam 0.06, fire 0.04"", ""confidence"": 0.4212, ""sim_time_s"": 1175.3}"
+1795723024.327624,1209.97,inspect_start,28.54,19.98,4.99,"person boxed at (26.2, 16.8): scan P(person)=0.15"
+1795723031.9935136,1217.22,flag,28.58,5.73,0.0,"{""id"": 24, ""type"": ""hazard"", ""x"": 28.58, ""y"": 5.73, ""z"": 0.0, ""condition"": ""gas"", ""action"": ""avoid_area + notify hazmat"", ""detail"": ""seen 16 m ahead (2 sightings agree), P=0.56"", ""confidence"": 0.556, ""sim_time_s"": 1217.2}"
+1795723042.542881,1227.14,inspect_clear,26.19,16.89,3.95,"low look at (26.2, 16.8): P(person)=0.04, best quadrant 0.10"
+1795723045.6042416,1230.03,stuck,26.09,16.93,5.2,no progress toward 3_3 (attempt 1)
+1795723066.0777006,1249.3,intersection,28.56,26.7,4.99,3_3 streets 18/20
+1795723107.546339,1288.41,intersection,11.29,28.71,4.99,2_3 streets 18/20
+1795723126.0428627,1305.78,inspect_start,9.48,19.08,4.99,"person boxed at (8.5, 18.3): scan P(person)=0.29"
+1795723147.338939,1325.9,flag,8.53,18.3,2.6,"{""id"": 25, ""type"": ""survivor"", ""x"": 8.53, ""y"": 18.3, ""z"": 2.6, ""condition"": ""injured"", ""action"": ""call_medic"", ""detail"": ""side view (bias-corrected): injured 0.69, trapped 0.25, stranded 0.03, mobile 0.03 [P(person)=0.35]"", ""confidence"": 0.694, ""sim_time_s"": 1325.9}"
+1795723147.3407314,1325.9,call_medic,8.47,21.12,2.6,auto-response for flagged survivor
+1795723152.3249774,1330.63,stuck,8.48,19.44,4.65,no progress toward 2_2 (attempt 1)
+1795723169.6791975,1347.04,intersection,9.61,11.29,4.99,2_2 streets 19/20
+1795723197.4114323,1373.26,intersection,9.44,-7.7,4.99,2_1 streets 20/20
+1795723231.6182675,1405.56,intersection,9.44,-26.7,2.76,2_0 streets 20/20
+1795723261.1702003,1433.48,intersection,-7.71,-28.44,4.94,1_0 streets 20/20
+1795723288.9594738,1459.7,intersection,-26.7,-28.44,4.94,0_0 streets 20/20
+1795723288.9646585,1459.7,mission_complete,-26.71,-28.44,4.94,back at base - landing
+1795723293.9653738,1464.43,landed,-27.43,-28.41,0.25,

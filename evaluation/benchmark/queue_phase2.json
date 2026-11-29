@@ -1,0 +1,147 @@
+{
+  "description": "Phase 2: baselines on held-out cities 6-10 (4 modes) + latency sweep on 6-7",
+  "runs": [
+    {
+      "seed": 6,
+      "mode": "full",
+      "tag": "phase2"
+    },
+    {
+      "seed": 6,
+      "mode": "no_vlm",
+      "tag": "phase2",
+      "collect": true
+    },
+    {
+      "seed": 6,
+      "mode": "yolo",
+      "tag": "phase2"
+    },
+    {
+      "seed": 6,
+      "mode": "vlm_text",
+      "tag": "phase2"
+    },
+    {
+      "seed": 7,
+      "mode": "full",
+      "tag": "phase2"
+    },
+    {
+      "seed": 7,
+      "mode": "no_vlm",
+      "tag": "phase2",
+      "collect": true
+    },
+    {
+      "seed": 7,
+      "mode": "yolo",
+      "tag": "phase2"
+    },
+    {
+      "seed": 7,
+      "mode": "vlm_text",
+      "tag": "phase2"
+    },
+    {
+      "seed": 8,
+      "mode": "full",
+      "tag": "phase2"
+    },
+    {
+      "seed": 8,
+      "mode": "no_vlm",
+      "tag": "phase2",
+      "collect": true
+    },
+    {
+      "seed": 8,
+      "mode": "yolo",
+      "tag": "phase2"
+    },
+    {
+      "seed": 8,
+      "mode": "vlm_text",
+      "tag": "phase2"
+    },
+    {
+      "seed": 9,
+      "mode": "full",
+      "tag": "phase2"
+    },
+    {
+      "seed": 9,
+      "mode": "no_vlm",
+      "tag": "phase2",
+      "collect": true
+    },
+    {
+      "seed": 9,
+      "mode": "yolo",
+      "tag": "phase2"
+    },
+    {
+      "seed": 9,
+      "mode": "vlm_text",
+      "tag": "phase2"
+    },
+    {
+      "seed": 10,
+      "mode": "full",
+      "tag": "phase2"
+    },
+    {
+      "seed": 10,
+      "mode": "no_vlm",
+      "tag": "phase2",
+      "collect": true
+    },
+    {
+      "seed": 10,
+      "mode": "yolo",
+      "tag": "phase2"
+    },
+    {
+      "seed": 10,
+      "mode": "vlm_text",
+      "tag": "phase2"
+    },
+    {
+      "seed": 6,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 1.0
+    },
+    {
+      "seed": 6,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 2.0
+    },
+    {
+      "seed": 6,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 4.0
+    },
+    {
+      "seed": 7,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 1.0
+    },
+    {
+      "seed": 7,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 2.0
+    },
+    {
+      "seed": 7,
+      "mode": "full",
+      "tag": "phase2_latency",
+      "latency": 4.0
+    }
+  ],
+  "done": []
+}
